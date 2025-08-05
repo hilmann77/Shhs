@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>BUAT AKUN FACCBOOK</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0a0f2c;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .access-container,
+    .form-container {
+      background-color: #131a40;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+      width: 90%;
+      max-width: 400px;
+      display: none;
+    }
+
+    .access-container.active,
+    .form-container.active {
+      display: block;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff0033;
+      margin-bottom: 20px;
+    }
+
+    label {
+      margin-top: 15px;
+      display: block;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 6px;
+      background-color: #1c234d;
+      color: #fff;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      background-color: #ff0033;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .verify-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .verify-group input {
+      flex: 2;
+    }
+
+    .verify-group button {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .thanks {
+      text-align: center;
+      margin-top: 15px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- KODE AKSES -->
+  <div class="access-container active" id="accessBox">
+    <h2>Kode Akses</h2>
+    <label for="akses">Masukkan Kode Akses:</label>
+    <input type="text" id="akses" placeholder="KODE AKSES">
+    <button onclick="cekKode()">Masuk</button>
+  </div>
+
+  <!-- FORM CREATE FB -->
+  <div class="form-container" id="formBox">
+    <h2>Create Facebook</h2>
+    <form onsubmit="return false;">
+      <label for="nama">Nama Akun:</label>
+      <input type="text" id="nama" required>
+
+      <label for="gmail">Gmail/Nomor:</label>
+      <input type="text" id="gmail" required>
+
+      <label for="kode">Kode Verifikasi:</label>
+      <div class="verify-group">
+        <input type="text" id="kode" required>
+        <button type="button" onclick="kirimKode()">Kirim</button>
+      </div>
+
+      <label for="sandi">Sandi:</label>
+      <input type="password" id="sandi" required>
+
+      <button type="submit" onclick="buatAkun()">Buat Akun</button>
+    </form>
+    <div class="thanks">WHATSAPP : 6283825753500</div>
+  </div>
+
+  <script>
+    function cekKode() {
+      const kode = document.getElementById("akses").value;
+      if (kode === "556") {
+        document.getElementById("accessBox").classList.remove("active");
+        document.getElementById("formBox").classList.add("active");
+        Swal.fire({
+          icon: 'success',
+          title: 'Akses Diterima',
+          text: 'Selamat datang!',
+          confirmButtonColor: '#3085d6'
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Kode Salah',
+          text: 'Hubungi admin WA: Hilman Dev',
+          confirmButtonColor: '#ff0033'
+        });
+      }
+    }
+
+    function kirimKode() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Kode Verifikasi Dikirim!',
+        text: 'Anda masih menggunakan kode akses gratis, silakan beli ke Hilman Dev.',
+        confirmButtonColor: '#3085d6'
+      });
+    }
+
+    function buatAkun() {
+      Swal.fire({
+        icon: 'error',
+        title: 'Gagal Membuat Akun',
+        text: 'Akun tidak bisa dibuat karena Anda belum melakukan pembayaran ke Hilman Dev.',
+        confirmButtonColor: '#ff0033'
+      });
+    }
+  </script>
+
+</body>
+</html>
